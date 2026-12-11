@@ -146,6 +146,7 @@ export interface AppSnapshot {
   isLocked: boolean;
   micaActive: boolean;
   isMiniMode: boolean;
+  platform: string;
   appVersion: string;
 }
 

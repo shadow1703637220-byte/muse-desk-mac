@@ -1,5 +1,6 @@
 import {
   BrowserWindow,
+  Menu,
   Tray,
   app,
   globalShortcut,
@@ -20,7 +21,7 @@ import type {
   SharedExtensionDraft,
   StageBounds,
 } from '../src/types';
-import { buildTrayMenu, showAccountContextMenu } from './menu';
+import { buildApplicationMenu, buildTrayMenu, showAccountContextMenu } from './menu';
 import {
   backupEnvironment,
   hashPin,
@@ -164,7 +165,9 @@ function createWindow(): void {
     y: savedBounds.y,
     minWidth: 960,
     minHeight: 620,
-    frame: false,
+    ...(process.platform === 'darwin'
+      ? { titleBarStyle: 'hiddenInset' as const, trafficLightPosition: { x: 16, y: 16 } }
+      : { frame: false }),
     show: false,
     icon: appIcon,
     backgroundColor: isDark ? '#150E07' : '#F5EFE1',
@@ -226,6 +229,8 @@ function createWindow(): void {
     saveBounds();
     viewManager.emitSnapshot();
   });
+  mainWindow.on('enter-full-screen', () => viewManager.emitSnapshot());
+  mainWindow.on('leave-full-screen', () => viewManager.emitSnapshot());
 
   mainWindow.on('close', (event) => {
     if (!isQuitting && store.getSettings().minimizeToTray) {
@@ -561,6 +566,10 @@ function registerIpcHandlers(): void {
   ipcMain.on('window:minimize', () => mainWindow?.minimize());
   ipcMain.on('window:toggle-maximize', () => {
     if (!mainWindow) return;
+    if (process.platform === 'darwin') {
+      mainWindow.setFullScreen(!mainWindow.isFullScreen());
+      return;
+    }
     if (mainWindow.isMaximized()) mainWindow.unmaximize();
     else mainWindow.maximize();
   });
@@ -579,6 +588,9 @@ if (!gotSingleInstanceLock) {
   });
 
   app.whenReady().then(() => {
+    if (process.platform === 'darwin') {
+      Menu.setApplicationMenu(buildApplicationMenu('MuseDesk'));
+    }
     registerIpcHandlers();
     createWindow();
   });

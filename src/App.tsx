@@ -405,6 +405,7 @@ export const App: React.FC = () => {
         isMaximized={snapshot.isMaximized}
         isAlwaysOnTop={snapshot.isAlwaysOnTop}
         isMiniMode={snapshot.isMiniMode}
+        platform={snapshot.platform}
         hasPin={Boolean(snapshot.settings.pinHash)}
         totalTaskCount={totalTaskCount}
         extensionsCount={snapshot.extensions?.length ?? 0}

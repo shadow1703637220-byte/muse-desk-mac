@@ -3,7 +3,7 @@
   "version": "1.5.3",
   "description": "MuseDesk — Clean multi-account desktop manager for Muse AI",
   "main": "dist-electron/main.js",
-  "repository": "https://github.com/Uki1206/muse-desk.git",
+  "repository": "https://github.com/shadow1703637220-byte/muse-desk-mac.git",
   "author": "MuseDesk",
   "license": "MIT",
   "scripts": {
@@ -15,6 +15,7 @@
     "build": "npm run build:renderer && npm run build:electron",
     "start": "npm run build && electron .",
     "dist": "npm run build && electron-builder --win --publish never",
+    "dist:mac": "npm run build && electron-builder --mac --publish never",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit"
   },
   "dependencies": {
@@ -47,8 +48,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "Uki1206",
-        "repo": "muse-desk"
+        "owner": "shadow1703637220-byte",
+        "repo": "muse-desk-mac"
       }
     ],
     "files": [
@@ -56,6 +57,27 @@
       "dist-electron/**/*",
       "assets/**/*"
     ],
+    "mac": {
+      "icon": "assets/icon.png",
+      "category": "public.app-category.productivity",
+      "identity": "AI Agent Monitor Local Signing",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
     "win": {
       "icon": "assets/icon.png",
       "target": [

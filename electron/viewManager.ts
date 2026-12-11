@@ -94,6 +94,7 @@ export class ViewManager {
   private popoutWindows = new Set<BrowserWindow>();
   private stageBounds: StageBounds = { x: 0, y: 0, width: 0, height: 0 };
   private overlayVisible = false;
+
   private hibernateTimer: NodeJS.Timeout | null = null;
   private metricsTimer: NodeJS.Timeout | null = null;
   private cooldownTimer: NodeJS.Timeout | null = null;
@@ -530,7 +531,8 @@ export class ViewManager {
       }
     });
 
-    view.setVisible(false);
+    view.setBounds({ x: -20000, y: -20000, width: 1200, height: 800 });
+    view.setVisible(true);
     this.mainWindow.contentView.addChildView(view);
     void wc.loadURL(tab.url);
     return tab;
@@ -908,12 +910,20 @@ export class ViewManager {
     const { x, y, width, height } = this.stageBounds;
     const canShow = !this.overlayVisible && width > 40 && height > 40;
 
+    // 隐藏的视图不 setVisible(false)，而是移到屏幕外保持 visible：
+    // macOS 上被隐藏过的 WebContentsView 重新显示时合成器不会重绘（白屏），
+    // 始终保持 visible、切换只移动位置即可规避该问题。
+    const OFFSCREEN = { x: -20000, y: -20000, width: 1200, height: 800 };
+
     for (const [acctId, group] of this.accountTabs.entries()) {
       const acctVisible = canShow && visibleIds.has(acctId);
       for (const tab of group.tabs) {
         const isActiveTab = tab.id === group.activeTabId;
         if (!acctVisible || !isActiveTab) {
-          tab.view.setVisible(false);
+          if (!tab.view.webContents.isDestroyed()) {
+            tab.view.setBounds(OFFSCREEN);
+            tab.view.setVisible(true);
+          }
           continue;
         }
 
@@ -1511,6 +1521,7 @@ export class ViewManager {
       isLocked: flags.isLocked,
       micaActive: flags.micaActive,
       isMiniMode: flags.isMiniMode,
+      platform: process.platform,
       appVersion: app.getVersion(),
     };
   }

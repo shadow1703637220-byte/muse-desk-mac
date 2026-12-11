@@ -36,6 +36,7 @@ interface TitleBarProps {
   isMaximized: boolean;
   isAlwaysOnTop: boolean;
   isMiniMode: boolean;
+  platform: string;
   hasPin: boolean;
   totalTaskCount: number;
   extensionsCount: number;
@@ -75,6 +76,7 @@ export const TitleBar: React.FC<TitleBarProps> = ({
   isMaximized,
   isAlwaysOnTop,
   isMiniMode,
+  platform,
   hasPin,
   totalTaskCount,
   extensionsCount,
@@ -113,6 +115,7 @@ export const TitleBar: React.FC<TitleBarProps> = ({
     : null;
   const zoomPct = Math.round((focusedAccount?.zoomFactor ?? 1) * 100);
   const isLoading = focusedRuntime?.status === 'loading';
+  const isMac = platform === 'darwin';
 
   const startEditingUrl = () => {
     if (!focusedAccount) return;
@@ -145,7 +148,7 @@ export const TitleBar: React.FC<TitleBarProps> = ({
   if (isMiniMode) {
     return (
       <header className="app-drag h-11 shrink-0 px-2.5 flex items-center justify-between gap-2">
-        <div className="app-no-drag flex items-center gap-1 overflow-x-auto">
+        <div className={`app-no-drag flex items-center gap-1 overflow-x-auto ${isMac ? 'ml-[72px]' : ''}`}>
           {accounts.map((acct) => {
             const active = acct.id === focusedAccount?.id;
             return (
@@ -185,22 +188,26 @@ export const TitleBar: React.FC<TitleBarProps> = ({
             <Maximize2 className="w-3 h-3" />
             <span>还原</span>
           </button>
-          <button
-            type="button"
-            onClick={() => window.museDesk.windowMinimize()}
-            title="最小化"
-            className="h-7 w-7 rounded-full flex items-center justify-center text-[var(--wf-secondary)] hover:text-[var(--wf-ink)] hover:bg-[var(--wf-well)]"
-          >
-            <Minus className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => window.museDesk.windowClose()}
-            title="关闭"
-            className="h-7 w-7 rounded-full flex items-center justify-center text-[var(--wf-secondary)] hover:text-white hover:bg-[var(--wf-flag)]"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
+          {!isMac && (
+            <>
+              <button
+                type="button"
+                onClick={() => window.museDesk.windowMinimize()}
+                title="最小化"
+                className="h-7 w-7 rounded-full flex items-center justify-center text-[var(--wf-secondary)] hover:text-[var(--wf-ink)] hover:bg-[var(--wf-well)]"
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => window.museDesk.windowClose()}
+                title="关闭"
+                className="h-7 w-7 rounded-full flex items-center justify-center text-[var(--wf-secondary)] hover:text-white hover:bg-[var(--wf-flag)]"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </>
+          )}
         </div>
       </header>
     );
@@ -209,7 +216,7 @@ export const TitleBar: React.FC<TitleBarProps> = ({
   return (
     <header className="app-drag h-12 shrink-0 px-3 flex items-center justify-between gap-2">
       {/* Left compact navigation well */}
-      <div className="app-no-drag flex items-center gap-1">
+      <div className={`app-no-drag flex items-center gap-1 ${isMac ? 'ml-[72px]' : ''}`}>
         <button
           type="button"
           onClick={onToggleSidebar}
@@ -507,34 +514,38 @@ export const TitleBar: React.FC<TitleBarProps> = ({
           )}
         </div>
 
-        <div className="w-px h-3.5 bg-[var(--wf-hairline)] mx-0.5" />
+        {!isMac && (
+          <>
+            <div className="w-px h-3.5 bg-[var(--wf-hairline)] mx-0.5" />
 
-        <button
-          type="button"
-          onClick={() => window.museDesk.windowMinimize()}
-          title="最小化"
-          className="h-7 w-7 rounded-full flex items-center justify-center text-[var(--wf-secondary)] hover:text-[var(--wf-ink)] hover:bg-[var(--wf-well)] transition-colors"
-        >
-          <Minus className="w-3.5 h-3.5" />
-        </button>
+            <button
+              type="button"
+              onClick={() => window.museDesk.windowMinimize()}
+              title="最小化"
+              className="h-7 w-7 rounded-full flex items-center justify-center text-[var(--wf-secondary)] hover:text-[var(--wf-ink)] hover:bg-[var(--wf-well)] transition-colors"
+            >
+              <Minus className="w-3.5 h-3.5" />
+            </button>
 
-        <button
-          type="button"
-          onClick={() => window.museDesk.windowToggleMaximize()}
-          title={isMaximized ? '还原' : '最大化'}
-          className="h-7 w-7 rounded-full flex items-center justify-center text-[var(--wf-secondary)] hover:text-[var(--wf-ink)] hover:bg-[var(--wf-well)] transition-colors"
-        >
-          {isMaximized ? <Copy className="w-3 h-3" /> : <Square className="w-3 h-3" />}
-        </button>
+            <button
+              type="button"
+              onClick={() => window.museDesk.windowToggleMaximize()}
+              title={isMaximized ? '还原' : '最大化'}
+              className="h-7 w-7 rounded-full flex items-center justify-center text-[var(--wf-secondary)] hover:text-[var(--wf-ink)] hover:bg-[var(--wf-well)] transition-colors"
+            >
+              {isMaximized ? <Copy className="w-3 h-3" /> : <Square className="w-3 h-3" />}
+            </button>
 
-        <button
-          type="button"
-          onClick={() => window.museDesk.windowClose()}
-          title="关闭"
-          className="h-7 w-7 rounded-full flex items-center justify-center text-[var(--wf-secondary)] hover:text-white hover:bg-[var(--wf-flag)] transition-colors"
-        >
-          <X className="w-3.5 h-3.5" />
-        </button>
+            <button
+              type="button"
+              onClick={() => window.museDesk.windowClose()}
+              title="关闭"
+              className="h-7 w-7 rounded-full flex items-center justify-center text-[var(--wf-secondary)] hover:text-white hover:bg-[var(--wf-flag)] transition-colors"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </>
+        )}
       </div>
     </header>
   );

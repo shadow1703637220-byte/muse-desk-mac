@@ -9,10 +9,10 @@
 同时登录多个 Muse 账号 · 形象与名称实时同步 · 随头像动态配色 · 双 Muse 互动剧场 · 技能 & MCP 一键共享
 
 <p>
-  <a href="https://github.com/Uki1206/muse-desk/releases/latest"><img src="https://img.shields.io/github/v/release/Uki1206/muse-desk?style=flat-square&color=2E5242&label=Release" alt="Latest Release" /></a>
-  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-A34E2E?style=flat-square" alt="Windows" />
+  <a href="https://github.com/shadow1703637220-byte/muse-desk-mac/releases/latest"><img src="https://img.shields.io/github/v/release/shadow1703637220-byte/muse-desk-mac?style=flat-square&color=2E5242&label=Release" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Platform-macOS%20(Apple%20Silicon)-A34E2E?style=flat-square" alt="macOS" />
   <img src="https://img.shields.io/badge/Built%20with-Electron%20%2B%20React-3B5998?style=flat-square" alt="Electron + React" />
-  <img src="https://img.shields.io/github/license/Uki1206/muse-desk?style=flat-square&color=6E7065" alt="MIT License" />
+  <img src="https://img.shields.io/github/license/shadow1703637220-byte/muse-desk-mac?style=flat-square&color=6E7065" alt="MIT License" />
 </p>
 
 **中文** | [English](./README.en.md)
@@ -21,12 +21,15 @@
 
 ---
 
+> **衍生声明**：Based on https://github.com/Uki1206/muse-desk (MIT License)。本仓库是其 macOS 移植分支，新增 macOS 适配（原生红绿灯窗口、macOS 标准菜单、dmg/arm64 打包、证书签名），并修复了「第二个账号切换白屏」的问题。原作者版权与许可见 [LICENSE](./LICENSE)。
+>
+> 本项目为非官方第三方客户端，与 Meta / Muse 官方无关。
+
 ## 下载安装
 
-前往 [GitHub Releases](https://github.com/Uki1206/muse-desk/releases/latest) 直接下载最新版本：
+**macOS（Apple Silicon）**：前往本仓库 [GitHub Releases](https://github.com/shadow1703637220-byte/muse-desk-mac/releases/latest) 下载 dmg 安装包。
 
-- **安装版**：`MuseDesk-Setup-x.x.x.exe`（标准 Windows 安装向导，支持自定义安装路径与桌面快捷方式；后续支持应用内静默更新）
-- **便携版**：`MuseDesk-Portable-x.x.x.exe`（免安装，双击即可运行）
+**Windows**：请前往上游仓库 [Uki1206/muse-desk Releases](https://github.com/Uki1206/muse-desk/releases/latest) 下载安装版 / 便携版。
 
 ## 界面预览
 
