@@ -118,3 +118,14 @@ git commit -m "chore: release v1.5.3"
 git tag v1.5.3
 git push origin mac-port --tags
 ```
+
+## 商务合作与赞赏
+
+**商务合作**：定制开发、功能合作、推广等事宜，欢迎邮件联系 [shadow1703637220@gmail.com](mailto:shadow1703637220@gmail.com)。
+
+**赞赏支持**：如果这个 macOS 版对你有帮助，欢迎请作者喝杯咖啡 ☕
+
+<div align="center">
+  <img src="docs/images/sponsor-wechat.svg" alt="微信支付" width="220" />
+  <img src="docs/images/sponsor-alipay.svg" alt="支付宝" width="220" />
+</div>

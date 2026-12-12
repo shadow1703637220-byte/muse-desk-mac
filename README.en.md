@@ -131,6 +131,17 @@ git tag v1.5.3
 git push origin mac-port --tags
 ```
 
+## Business & Support
+
+**Business inquiries**: For custom development, feature collaboration, or promotion, feel free to email [shadow1703637220@gmail.com](mailto:shadow1703637220@gmail.com).
+
+**Support**: If this macOS port helps you, consider buying the maintainer a coffee ☕ (WeChat Pay / Alipay):
+
+<div align="center">
+  <img src="docs/images/sponsor-wechat.svg" alt="WeChat Pay" width="220" />
+  <img src="docs/images/sponsor-alipay.svg" alt="Alipay" width="220" />
+</div>
+
 ## License & Attribution
 
 Based on [Uki1206/muse-desk](https://github.com/Uki1206/muse-desk) (MIT License). The original author's copyright notice is retained in [LICENSE](./LICENSE), with modifications copyrighted by this repository's maintainer.
