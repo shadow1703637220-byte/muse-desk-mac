@@ -1,5 +1,10 @@
 # MuseDesk Changelog
 
+## v1.5.4
+- macOS 移植版首发：基于上游 Uki1206/muse-desk v1.5.3，新增 macOS 适配（原生红绿灯窗口、macOS 标准菜单、Apple Silicon dmg/zip 打包）
+- 修复第二个账号切换时白屏的问题
+- GitHub Actions 双平台自动构建：Windows 安装版/便携版与 macOS arm64 dmg/zip 统一发布到本仓库 Releases（macOS 为未签名包，首次打开请右键选择「打开」，或执行 `xattr -dr com.apple.quarantine /Applications/MuseDesk.app`）
+
 ## v1.5.3
 - 修复本地 / stdio 类型的 VM 内置 MCP（如 `chrome-devtools-mcp`、`codebase-memory-mcp`、`lightpanda` 等无远程 URL 的工具）无法单项或一键批量同步的问题
 
