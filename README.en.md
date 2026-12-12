@@ -9,10 +9,10 @@
 Run isolated Muse accounts side by side · Real-time avatar &amp; name sync · Dynamic portrait theming · Dual-Muse Interactive Theater · Shared Skills &amp; MCP Hub
 
 <p>
-  <a href="https://github.com/Uki1206/muse-desk/releases/latest"><img src="https://img.shields.io/github/v/release/Uki1206/muse-desk?style=flat-square&color=2E5242&label=Release" alt="Latest Release" /></a>
-  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-A34E2E?style=flat-square" alt="Windows" />
+  <a href="https://github.com/shadow1703637220-byte/muse-desk-mac/releases/latest"><img src="https://img.shields.io/github/v/release/shadow1703637220-byte/muse-desk-mac?style=flat-square&color=2E5242&label=Release" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Platform-macOS%20(Apple%20Silicon)-A34E2E?style=flat-square" alt="macOS (Apple Silicon)" />
   <img src="https://img.shields.io/badge/Built%20with-Electron%20%2B%20React-3B5998?style=flat-square" alt="Electron + React" />
-  <img src="https://img.shields.io/github/license/Uki1206/muse-desk?style=flat-square&color=6E7065" alt="MIT License" />
+  <img src="https://img.shields.io/github/license/shadow1703637220-byte/muse-desk-mac?style=flat-square&color=6E7065" alt="MIT License" />
 </p>
 
 [中文](./README.md) | **English**
@@ -21,9 +21,26 @@ Run isolated Muse accounts side by side · Real-time avatar &amp; name sync · D
 
 ---
 
+> **About this repository**: This is the **macOS port** of MuseDesk, based on [Uki1206/muse-desk](https://github.com/Uki1206/muse-desk) (MIT License). It adds macOS adaptation — native traffic-light window controls, the standard macOS menu, dmg/zip packaging for Apple Silicon — and fixes a blank screen when switching to a second account. MuseDesk is an unofficial third-party client and is not affiliated with Meta or the official Muse product.
+
 ## Download & Install
 
-Grab the latest Windows release directly from [GitHub Releases](https://github.com/Uki1206/muse-desk/releases/latest):
+### macOS (Apple Silicon)
+
+Grab the latest macOS build from [this repository's GitHub Releases](https://github.com/shadow1703637220-byte/muse-desk-mac/releases/latest):
+
+- **DMG**: `MuseDesk-x.x.x-arm64.dmg` (drag `MuseDesk.app` into Applications)
+- **ZIP**: `MuseDesk-x.x.x-arm64.zip` (portable archive, also used for in-app updates)
+
+CI builds are currently unsigned, so macOS Gatekeeper may block the first launch. Right-click `MuseDesk.app` and choose **Open**, or clear the quarantine attribute once:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/MuseDesk.app
+```
+
+### Windows
+
+Windows builds are published by the upstream project — grab them from [Uki1206/muse-desk Releases](https://github.com/Uki1206/muse-desk/releases/latest):
 
 - **Installer**: `MuseDesk-Setup-x.x.x.exe` (standard NSIS installer with custom install directory & desktop shortcut support; in-app updates install silently afterward)
 - **Portable**: `MuseDesk-Portable-x.x.x.exe` (zero-install standalone executable)
@@ -68,7 +85,7 @@ Grab the latest Windows release directly from [GitHub Releases](https://github.c
 - **Strict Account Isolation**: Each account runs in its own `persist:muse-acct-<id>` session partition with isolated cookies, storage, and cache. OAuth login popups automatically inherit the parent account's session.
 - **Instant Account Switching**: Built on Electron `WebContentsView`—switching accounts toggles view visibility without reloading pages or losing conversation state.
 - **Side-by-Side Split Screen**: Open any two accounts simultaneously with a draggable 25%–75% splitter.
-- **Warm Folio & Windows 11 Mica UI**: Warm paper canvas, elevated ivory cards, forest-green ink accents, bookmark ribbons, translucent dialog backdrops, and Light / Dark / System themes.
+- **Warm Folio UI**: Warm paper canvas, elevated ivory cards, forest-green ink accents, bookmark ribbons, translucent dialog backdrops, and Light / Dark / System themes. On macOS it uses the native traffic-light window controls and standard menu; on Windows it follows the Windows 11 Mica look.
 - **Silent Background Preloading**: Automatically warms up secondary accounts once the primary account settles, eliminating blank first-switch waits.
 - **Real-Time Muse Profile Sync**: Starts accounts with `Muse 1` / `Muse 2` defaults and automatically syncs your real Muse avatar and display name once signed in (supports manual upload or re-sync).
 - **Dynamic Portrait Accent**: Extracts each Muse's dominant portrait hue with WCAG contrast clamping and smoothly adapts app accent colors as you switch accounts.
@@ -96,17 +113,26 @@ npm run build
 # Launch desktop app
 npm start
 
+# Package macOS dmg & zip for Apple Silicon (outputs to release/)
+npm run dist:mac
+
 # Package Windows Setup & Portable installers (outputs to release/)
 npm run dist
 ```
 
 ## Automated Releases
 
-Push any `v*` tag to trigger `.github/workflows/release.yml`, which typechecks, builds, packages the Windows Setup + Portable `.exe` installers, extracts matching release notes from `CHANGELOG.md`, and publishes to GitHub Releases:
+Push any `v*` tag to trigger `.github/workflows/release.yml`, which typechecks and builds on both platforms — Windows Setup + Portable `.exe` installers and macOS arm64 `.dmg` / `.zip` — extracts matching release notes from `CHANGELOG.md`, and publishes everything to this repository's GitHub Releases. The workflow can also be run manually from the Actions tab (`workflow_dispatch`) to produce build artifacts without publishing a release.
 
 ```bash
 git add .
 git commit -m "chore: release v1.5.3"
 git tag v1.5.3
-git push origin main --tags
+git push origin mac-port --tags
 ```
+
+## License & Attribution
+
+Based on [Uki1206/muse-desk](https://github.com/Uki1206/muse-desk) (MIT License). The original author's copyright notice is retained in [LICENSE](./LICENSE), with modifications copyrighted by this repository's maintainer.
+
+This project is an unofficial third-party client and is not affiliated with Meta or the official Muse product.
