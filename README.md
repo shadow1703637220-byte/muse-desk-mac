@@ -103,15 +103,18 @@ npm start
 
 # 打包 Windows 安装程序与便携版（输出到 release/ 目录）
 npm run dist
+
+# 打包 macOS arm64 dmg/zip（输出到 release/ 目录）
+npm run dist:mac
 ```
 
 ## 自动发布新版本
 
-项目已配置 GitHub Actions（`.github/workflows/release.yml`）。只需更新 `package.json` 中的版本号并推送 `v*` 标签，GitHub 云端将自动编译并发布 `.exe` 安装包到 Releases：
+项目已配置 GitHub Actions（`.github/workflows/release.yml`）：推送 `v*` 标签后，Windows 与 macOS（Apple Silicon）双平台并行构建，产物合并后统一发布到本仓库 Releases（macOS 为未签名 dmg/zip，首次打开的 Gatekeeper 处理见下载区说明）；手动 Run workflow 只出构建产物、不发 Release。发版前先更新 `package.json` 中的版本号：
 
 ```bash
 git add .
 git commit -m "chore: release v1.5.3"
 git tag v1.5.3
-git push origin main --tags
+git push origin mac-port --tags
 ```
