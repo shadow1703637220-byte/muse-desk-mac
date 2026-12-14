@@ -114,10 +114,13 @@ npm run dist:mac
 
 ```bash
 git add .
-git commit -m "chore: release v1.5.3"
-git tag v1.5.3
-git push origin mac-port --tags
+git commit -m "chore: release vX.Y.Z"
+git tag vX.Y.Z
+git push origin mac-port
+git push origin vX.Y.Z
 ```
+
+> ⚠️ 只推本次的单个标签，**绝不要用 `--tags`**：本地仓库留有上游旧标签（v1.0.0–v1.5.3），`--tags` 会把它们全部推上去。
 
 ## 商务合作与赞赏
 

@@ -126,10 +126,13 @@ Push any `v*` tag to trigger `.github/workflows/release.yml`, which typechecks a
 
 ```bash
 git add .
-git commit -m "chore: release v1.5.3"
-git tag v1.5.3
-git push origin mac-port --tags
+git commit -m "chore: release vX.Y.Z"
+git tag vX.Y.Z
+git push origin mac-port
+git push origin vX.Y.Z
 ```
+
+> ⚠️ Push only the single new tag — **never use `--tags`**: this local clone still holds the upstream tags (v1.0.0–v1.5.3), and `--tags` would push all of them.
 
 ## Business & Support
 
